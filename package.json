@@ -1,100 +1,81 @@
 {
-  "private": false,
   "name": "emotion-grid-system",
   "version": "1.1.1",
-  "author": "Matheus Verissimo <mverissimoo@hotmail.com>",
-  "license": "MIT",
-  "type": "module",
-  "engines": {
-    "node": ">=20.x"
-  },
-  "packageManager": "pnpm@11.10.0",
-  "files": [
-    "dist"
-  ],
-  "exports": {
-    ".": {
-      "import": {
-        "types": "./dist/index.d.ts",
-        "default": "./dist/index.js"
-      },
-      "require": {
-        "types": "./dist/index.d.cts",
-        "default": "./dist/index.cjs"
-      }
-    },
-    "./package.json": "./package.json"
-  },
-  "sideEffects": false,
-  "publishConfig": {
-    "access": "public"
-  },
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/mverissimo/emotion-grid-system"
-  },
+  "private": false,
   "keywords": [
-    "react",
     "emotion",
     "emotion-css",
     "emotion-grid-system",
     "grid",
     "grid-system",
+    "react",
     "styled-grid",
     "styled-system"
   ],
+  "license": "MIT",
+  "author": "Matheus Verissimo <mverissimoo@hotmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mverissimo/emotion-grid-system"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.cts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "commit": "git commit",
     "storybook": "storybook dev -p 6006",
     "build:storybook": "storybook build",
-    "build": "tsdown --format esm --format cjs",
-    "clean": "rm -rf node_modules",
-    "check-types": "tsc --noEmit",
-    "format-and-lint": "biome check src",
-    "format-and-lint:fix": "biome check src --write",
-    "test:ci": "vitest run --dir src --reporter=verbose",
-    "test:watch": "vitest --watch --dir src",
+    "build": "vp pack",
+    "dev": "vp pack --watch",
+    "check": "vp check",
+    "test": "vp test",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "pnpm run build",
+    "prepare": "vp config",
+    "changeset": "changeset",
     "version": "changeset version",
     "release": "changeset publish"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.5.3",
-    "@changesets/changelog-github": "^0.7.0",
-    "@changesets/cli": "^2.31.0",
-    "@commitlint/cli": "^21.2.1",
-    "@commitlint/config-conventional": "^21.2.0",
+    "@changesets/cli": "^2.31.1",
+    "@emotion/css": "^11.13.5",
     "@emotion/jest": "^11.14.2",
-    "@storybook/addon-a11y": "^10.4.6",
-    "@storybook/addon-docs": "^10.4.6",
-    "@storybook/addon-themes": "^10.4.6",
-    "@storybook/react-vite": "^10.4.6",
-    "@testing-library/jest-dom": "^6.9.1",
+    "@emotion/react": "^11.14.0",
+    "@storybook/addon-a11y": "^10.5.5",
+    "@storybook/addon-docs": "^10.5.5",
+    "@storybook/react-vite": "^10.5.5",
+    "@testing-library/jest-dom": "^7.0.0",
     "@testing-library/react": "^16.3.2",
-    "@testing-library/react-hooks": "^8.0.1",
     "@testing-library/user-event": "^14.6.1",
-    "@types/node": "^26.1.1",
-    "@types/react": "^19.2.17",
-    "@types/react-dom": "^19.2.3",
-    "@vitest/ui": "^4.1.10",
-    "jsdom": "^29.1.1",
-    "lefthook": "^2.1.10",
-    "react": "19.2.7",
-    "react-dom": "19.2.7",
-    "react-test-renderer": "^19.2.7",
-    "storybook": "^10.4.6",
-    "tsdown": "^0.22.4",
-    "tsup": "^8.5.1",
-    "turbo": "^2.10.4",
+    "@types/node": "^26.1.2",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.4",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "storybook": "^10.5.5",
     "typescript": "^7.0.2",
-    "vite": "latest",
-    "vitest": "latest"
+    "vite-plus": "latest",
+    "vitest": "npm:@voidzero-dev/vite-plus-test@latest"
   },
   "peerDependencies": {
-    "react": "19.1.0",
-    "react-dom": "19.1.0"
+    "@emotion/css": "^11.0.0",
+    "@emotion/react": "^11.0.0",
+    "react": "^18.0.0 || ^19.0.0"
   },
-  "dependencies": {
-    "@emotion/css": "^11.13.5",
-    "@emotion/react": "^11.14.0"
-  }
+  "packageManager": "pnpm@11.18.0"
 }

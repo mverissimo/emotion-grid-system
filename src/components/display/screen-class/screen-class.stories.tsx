@@ -1,10 +1,10 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import ScreenClass from './screen-class';
+import ScreenClass from "./screen-class";
 
 const meta = {
   component: ScreenClass,
-  title: 'Components/Display/ScreenClass',
+  title: "Components/Display/ScreenClass",
 } satisfies Meta<typeof ScreenClass>;
 
 export const Base: StoryObj<typeof meta> = {

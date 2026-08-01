@@ -1,11 +1,11 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { Grid } from '.';
-import { Container } from './container';
+import { Grid } from ".";
+import { Container } from "./container";
 
 const meta = {
   component: Container,
-  title: 'Examples/Grid',
+  title: "Examples/Grid",
 } satisfies Meta<typeof Grid.Container>;
 
 export const Base: StoryObj<typeof meta> = {
@@ -19,12 +19,8 @@ export const Base: StoryObj<typeof meta> = {
           <Grid.Col>auto</Grid.Col>
         </Grid.Row>
         <Grid.Row>
-          <Grid.Col size={{ initial: 4, md: 4, lg: 6 }}>
-            initial-4 md-4 lg-6
-          </Grid.Col>
-          <Grid.Col size={{ initial: 4, md: 8, lg: 6 }}>
-            initial-4 md-8 lg-6
-          </Grid.Col>
+          <Grid.Col size={{ initial: 4, md: 4, lg: 6 }}>initial-4 md-4 lg-6</Grid.Col>
+          <Grid.Col size={{ initial: 4, md: 8, lg: 6 }}>initial-4 md-8 lg-6</Grid.Col>
         </Grid.Row>
         <Grid.Row>
           <Grid.Col size={{ initial: 4, md: 4 }}>initial-4 md-4</Grid.Col>
@@ -69,20 +65,20 @@ export const AlignItems: StoryObj<typeof meta> = {
   render: (args) => {
     return (
       <Container {...args}>
-        <Grid.Row align={{ initial: 'flex-start' }}>
-          <Grid.Col size={{ initial: 4, md: 6 }} style={{ height: '10rem' }}>
+        <Grid.Row align={{ initial: "flex-start" }}>
+          <Grid.Col size={{ initial: 4, md: 6 }} style={{ height: "10rem" }}>
             start
           </Grid.Col>
           <Grid.Col size={{ initial: 4, md: 6 }}>start</Grid.Col>
         </Grid.Row>
-        <Grid.Row align={{ lg: 'flex-end', xl: 'center' }}>
+        <Grid.Row align={{ lg: "flex-end", xl: "center" }}>
           <Grid.Col size={{ initial: 4, md: 6 }}>lg-end xl-center</Grid.Col>
-          <Grid.Col size={{ initial: 4, md: 6 }} style={{ height: '10rem' }}>
+          <Grid.Col size={{ initial: 4, md: 6 }} style={{ height: "10rem" }}>
             lg-end xl-center
           </Grid.Col>
         </Grid.Row>
-        <Grid.Row align={{ lg: 'center', xl: 'flex-end' }}>
-          <Grid.Col size={{ initial: 4, md: 6 }} style={{ height: '10rem' }}>
+        <Grid.Row align={{ lg: "center", xl: "flex-end" }}>
+          <Grid.Col size={{ initial: 4, md: 6 }} style={{ height: "10rem" }}>
             lg-center xl-end
           </Grid.Col>
           <Grid.Col size={{ initial: 4, md: 6 }}>lg-center xl-end</Grid.Col>
@@ -99,17 +95,17 @@ export const JustifyContent: StoryObj<typeof meta> = {
   render: (args) => {
     return (
       <Container {...args}>
-        <Grid.Row justify={{ initial: 'space-around' }}>
+        <Grid.Row justify={{ initial: "space-around" }}>
           <Grid.Col size={{ md: 3, lg: 3 }}>space around</Grid.Col>
           <Grid.Col size={{ md: 3, lg: 3 }}>space around</Grid.Col>
           <Grid.Col size={{ md: 3, lg: 3 }}>space around</Grid.Col>
         </Grid.Row>
-        <Grid.Row justify={{ lg: 'flex-end', xl: 'center' }}>
+        <Grid.Row justify={{ lg: "flex-end", xl: "center" }}>
           <Grid.Col size={{ md: 3, lg: 3 }}>lg-end xl-center</Grid.Col>
           <Grid.Col size={{ md: 3, lg: 3 }}>lg-end xl-center</Grid.Col>
           <Grid.Col size={{ md: 3, lg: 3 }}>lg-end xl-center</Grid.Col>
         </Grid.Row>
-        <Grid.Row justify={{ lg: 'flex-start', xl: 'space-between' }}>
+        <Grid.Row justify={{ lg: "flex-start", xl: "space-between" }}>
           <Grid.Col size={{ md: 3, lg: 3 }}>lg start xl-between</Grid.Col>
           <Grid.Col size={{ md: 3, lg: 3 }}>lg start xl-between</Grid.Col>
           <Grid.Col size={{ md: 3, lg: 3 }}>lg start xl-between</Grid.Col>
@@ -127,14 +123,10 @@ export const Reverse: StoryObj<typeof meta> = {
     return (
       <Container {...args}>
         <Grid.Row reverse={{ md: true, xl: false }}>
-          <Grid.Col size={{ initial: 2, lg: 4 }}>
-            col-initial-2 col-lg-4
-          </Grid.Col>
+          <Grid.Col size={{ initial: 2, lg: 4 }}>col-initial-2 col-lg-4</Grid.Col>
         </Grid.Row>
         <Grid.Row reverse={{ xl: true }}>
-          <Grid.Col size={{ initial: 2, lg: 6 }}>
-            col-initial-2 col-lg-6
-          </Grid.Col>
+          <Grid.Col size={{ initial: 2, lg: 6 }}>col-initial-2 col-lg-6</Grid.Col>
         </Grid.Row>
       </Container>
     );
@@ -152,12 +144,8 @@ export const Nested: StoryObj<typeof meta> = {
           <Grid.Col size={{ initial: 8, lg: 12 }}>
             col-initial-8 col-lg-12
             <Grid.Row>
-              <Grid.Col size={{ initial: 4, lg: 6 }}>
-                col-initial-4 col-lg-6
-              </Grid.Col>
-              <Grid.Col size={{ initial: 4, lg: 6 }}>
-                col-initial-4 col-lg-6
-              </Grid.Col>
+              <Grid.Col size={{ initial: 4, lg: 6 }}>col-initial-4 col-lg-6</Grid.Col>
+              <Grid.Col size={{ initial: 4, lg: 6 }}>col-initial-4 col-lg-6</Grid.Col>
             </Grid.Row>
           </Grid.Col>
         </Grid.Row>
@@ -174,26 +162,14 @@ export const NoGutters: StoryObj<typeof meta> = {
     return (
       <Container {...args}>
         <Grid.Row noGutters={true}>
-          <Grid.Col size={{ initial: 4, md: 4, lg: 6 }}>
-            initial-4 md-4 lg-6
-          </Grid.Col>
-          <Grid.Col size={{ initial: 4, md: 8, lg: 6 }}>
-            initial-4 md-8 lg-6
-          </Grid.Col>
+          <Grid.Col size={{ initial: 4, md: 4, lg: 6 }}>initial-4 md-4 lg-6</Grid.Col>
+          <Grid.Col size={{ initial: 4, md: 8, lg: 6 }}>initial-4 md-8 lg-6</Grid.Col>
         </Grid.Row>
         <Grid.Row noGutters={true}>
-          <Grid.Col size={{ initial: 2, md: 3, lg: 4 }}>
-            initial-2 md-3 lg-4
-          </Grid.Col>
-          <Grid.Col size={{ initial: 2, md: 3, lg: 2 }}>
-            initial-2 md-3 lg-2
-          </Grid.Col>
-          <Grid.Col size={{ initial: 2, md: 3, lg: 4 }}>
-            initial-2 md-3 lg-4
-          </Grid.Col>
-          <Grid.Col size={{ initial: 2, md: 3, lg: 2 }}>
-            initial-2 md-3 lg-2
-          </Grid.Col>
+          <Grid.Col size={{ initial: 2, md: 3, lg: 4 }}>initial-2 md-3 lg-4</Grid.Col>
+          <Grid.Col size={{ initial: 2, md: 3, lg: 2 }}>initial-2 md-3 lg-2</Grid.Col>
+          <Grid.Col size={{ initial: 2, md: 3, lg: 4 }}>initial-2 md-3 lg-4</Grid.Col>
+          <Grid.Col size={{ initial: 2, md: 3, lg: 2 }}>initial-2 md-3 lg-2</Grid.Col>
         </Grid.Row>
       </Container>
     );

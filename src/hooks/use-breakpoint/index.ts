@@ -1,1 +1,1 @@
-export { default as useBreakpoint } from './use-breakpoint';
+export { default as useBreakpoint } from "./use-breakpoint";

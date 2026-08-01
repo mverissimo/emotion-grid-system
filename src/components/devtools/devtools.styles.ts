@@ -1,62 +1,62 @@
-import { css, cx } from '@emotion/css';
-import type { DevToolsProps } from './devtools';
+import { css, cx } from "@emotion/css";
+import type { DevToolsProps } from "./devtools";
 
-export const grid = (isVisible: DevToolsProps['isVisible']) => {
+export const grid = (isVisible: DevToolsProps["isVisible"], zIndex = 50) => {
   return cx(
     css({
-      label: 'grid-devtools',
+      label: "grid-devtools",
 
-      position: 'fixed',
+      position: "fixed",
       inset: 0,
 
-      zIndex: 50,
+      zIndex,
 
-      overflow: 'hidden',
-      pointerEvents: 'none',
-      transformOrigin: '50% 0%',
+      overflow: "hidden",
+      pointerEvents: "none",
+      transformOrigin: "50% 0%",
 
-      '[data-grid=container]': {
-        height: '100%',
+      "[data-grid=container]": {
+        height: "100%",
 
         opacity: 0,
-        transition: 'ease-in opacity 200ms',
+        transition: "ease-in opacity 200ms",
       },
 
-      '[data-grid=row]': {
-        height: '100%',
-        background: '#2563eb0D',
+      "[data-grid=row]": {
+        height: "100%",
+        background: "#2563eb0D",
       },
 
-      '[data-grid=col]': {
-        height: '100%',
+      "[data-grid=col]": {
+        height: "100%",
 
         paddingTop: 0,
         paddingBottom: 0,
 
-        '& > div': {
-          position: 'relative',
+        "& > div": {
+          position: "relative",
 
-          width: '100%',
-          height: '100%',
+          width: "100%",
+          height: "100%",
 
-          '&::before, &::after': {
+          "&::before, &::after": {
             content: "''",
-            position: 'absolute',
+            position: "absolute",
 
             top: 0,
             left: 0,
 
-            width: '100%',
-            height: '100%',
+            width: "100%",
+            height: "100%",
 
-            background: '#2563eb0D',
+            background: "#2563eb0D",
           },
         },
       },
     }),
     {
       [css({
-        '[data-grid=container]': {
+        "[data-grid=container]": {
           opacity: 1,
         },
       })]: isVisible,
@@ -64,53 +64,53 @@ export const grid = (isVisible: DevToolsProps['isVisible']) => {
   );
 };
 
-export const button = (isActive?: boolean) =>
+export const button = (isActive?: boolean, zIndex = 100) =>
   cx(
     css({
-      label: 'grid-devtools--trigger',
+      label: "grid-devtools--trigger",
 
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
 
-      position: 'fixed',
-      right: '30px',
-      bottom: '30px',
-      zIndex: 100,
+      position: "fixed",
+      right: "30px",
+      bottom: "30px",
+      zIndex,
 
-      width: '58px',
-      height: '58px',
+      width: "58px",
+      height: "58px",
 
       margin: 0,
       padding: 0,
 
-      overflow: 'hidden',
-      boxSizing: 'border-box',
+      overflow: "hidden",
+      boxSizing: "border-box",
 
-      color: '#fff',
-      textTransform: 'uppercase',
+      color: "#fff",
+      textTransform: "uppercase",
 
-      fontSize: '12px',
-      fontWeight: 'bold',
+      fontSize: "12px",
+      fontWeight: "bold",
       fontFamily:
-        'font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"',
+        'ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"',
 
-      cursor: 'pointer',
-      userSelect: 'none',
-      pointerEvents: 'auto',
+      cursor: "pointer",
+      userSelect: "none",
+      pointerEvents: "auto",
 
-      transition: 'ease-in background, color 200ms',
+      transition: "ease-in background, color 200ms",
 
-      background: '#2563eb',
+      background: "#2563eb",
 
       border: 0,
-      borderRadius: '50%',
-      boxShadow: '0 8px 32px 0 rgba(0, 0, 0, 0.12)',
+      borderRadius: "50%",
+      boxShadow: "0 8px 32px 0 rgba(0, 0, 0, 0.12)",
     }),
     {
       [css({
-        color: '#2563eb',
-        background: '#dbeafe',
+        color: "#2563eb",
+        background: "#dbeafe",
       })]: isActive,
     },
   );

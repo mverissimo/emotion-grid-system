@@ -1,30 +1,30 @@
-import { css, cx } from '@emotion/css';
-import type { Theme } from '@emotion/react';
+import { css, cx } from "@emotion/css";
 
-import { mediaOnly, responsive } from '../../../utils/media';
-import type { RowProps } from './row';
+import type { ResolvedGridTheme } from "../../../theme";
+import { mediaOnly, responsive } from "../../../utils/media";
+import type { RowProps } from "./row";
 
-const base = (theme: Theme) =>
+const base = (theme: ResolvedGridTheme) =>
   cx(
     css({
-      label: 'grid-row',
+      label: "grid-row",
 
-      display: 'flex',
-      flexWrap: 'wrap',
+      display: "flex",
+      flexWrap: "wrap",
 
-      boxSizing: 'border-box',
+      boxSizing: "border-box",
     }),
     responsive(theme, (breakpoint) => ({
-      marginLeft: `calc((${theme.grid?.gutter?.[breakpoint]} / 2) * -1)`,
-      marginRight: `calc((${theme.grid?.gutter[breakpoint]} / 2) * -1)`,
+      marginLeft: `calc((${theme.grid.gutter[breakpoint]} / 2) * -1)`,
+      marginRight: `calc((${theme.grid.gutter[breakpoint]} / 2) * -1)`,
     })),
   );
 
-const align = (theme: Theme, align: RowProps['align']) => {
+const align = (theme: ResolvedGridTheme, align: RowProps["align"]) => {
   if (align) {
     return cx(
       css({
-        label: 'grid-row--align',
+        label: "grid-row--align",
       }),
       mediaOnly(theme, align, (breakpoint) => ({
         alignItems: align[breakpoint],
@@ -33,11 +33,11 @@ const align = (theme: Theme, align: RowProps['align']) => {
   }
 };
 
-const justify = (theme: Theme, justify: RowProps['justify']) => {
+const justify = (theme: ResolvedGridTheme, justify: RowProps["justify"]) => {
   if (justify) {
     return cx(
       css({
-        label: 'grid-row--justify',
+        label: "grid-row--justify",
       }),
       mediaOnly(theme, justify, (breakpoint) => ({
         justifyContent: justify[breakpoint],
@@ -46,27 +46,43 @@ const justify = (theme: Theme, justify: RowProps['justify']) => {
   }
 };
 
-const reverse = (theme: Theme, reverse: RowProps['reverse']) => {
+const reverse = (theme: ResolvedGridTheme, reverse: RowProps["reverse"]) => {
   if (reverse) {
     return cx(
       css({
-        label: 'grid-row--reverse',
+        label: "grid-row--reverse",
       }),
       mediaOnly(theme, reverse, (breakpoint) => ({
-        flexDirection: reverse[breakpoint] ? 'row-reverse' : 'row',
+        flexDirection: reverse[breakpoint] ? "row-reverse" : "row",
       })),
     );
   }
 };
 
-const noGutters = (noGutters: RowProps['noGutters']) => {
+/**
+ * Removes the gutter of the direct children **and** the negative margins the
+ * row uses to compensate for it — otherwise the row would stick out of the
+ * container by half a gutter on each side.
+ */
+const noGutters = (theme: ResolvedGridTheme, noGutters: RowProps["noGutters"]) => {
   if (noGutters) {
-    return css({
-      '[data-grid=col]': {
-        paddingLeft: '0 !important',
-        paddingRight: '0 !important',
-      },
-    });
+    return cx(
+      css({
+        label: "grid-row--no-gutters",
+
+        marginLeft: 0,
+        marginRight: 0,
+
+        "> [data-grid=col]": {
+          paddingLeft: 0,
+          paddingRight: 0,
+        },
+      }),
+      responsive(theme, () => ({
+        marginLeft: 0,
+        marginRight: 0,
+      })),
+    );
   }
 };
 

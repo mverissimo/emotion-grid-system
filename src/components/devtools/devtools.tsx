@@ -1,36 +1,49 @@
-import type { HTMLAttributes } from 'react';
-import React from 'react';
-import { useBreakpoint } from '../../hooks/use-breakpoint';
-import { useTheme } from '../../hooks/use-theme';
-import { Col } from '../grid/col';
-import { Container } from '../grid/container';
-import { Row } from '../grid/row';
+import { cx } from "@emotion/css";
+import type { HTMLAttributes } from "react";
+import { useState } from "react";
+import { useBreakpoint } from "../../hooks/use-breakpoint";
+import { useTheme } from "../../hooks/use-theme";
+import { Col } from "../grid/col";
+import { Container } from "../grid/container";
+import { Row } from "../grid/row";
 
-import styles from './devtools.styles';
+import styles from "./devtools.styles";
 
 export interface DevToolsProps extends HTMLAttributes<HTMLDivElement> {
   /**
    * Enable grid overlay
    */
   isVisible?: boolean;
+
+  /**
+   * Base `z-index` of the overlay. The toggle button sits one level above it.
+   *
+   * @default 50
+   */
+  zIndex?: number;
 }
 
 function DevTools(props: DevToolsProps) {
-  const { isVisible, className, ...rest } = props;
+  const { isVisible, zIndex = 50, className, ...rest } = props;
 
   const theme = useTheme();
   const bp = useBreakpoint();
-  const [enableGrid, setEnableGrid] = React.useState(isVisible);
+  const [enableGrid, setEnableGrid] = useState(isVisible);
 
-  const toggleEnable = () => setEnableGrid(!enableGrid);
+  const toggleEnable = () => setEnableGrid((enabled) => !enabled);
+
+  const columns = theme.grid.columns[bp];
 
   return (
     <>
-      <div data-grid="overlay" className={styles.grid(enableGrid)} {...rest}>
+      <div data-grid="overlay" className={cx(styles.grid(enableGrid, zIndex), className)} {...rest}>
         <Container>
           <Row>
-            {new Array(theme.grid.columns[bp]).fill('').map(() => (
-              <Col key={crypto.randomUUID()}>
+            {Array.from({ length: columns }, (_, column) => (
+              // Columns are positional and interchangeable, so the index is a
+              // stable key — `crypto.randomUUID()` remounted the whole overlay
+              // on every render.
+              <Col key={column}>
                 <div />
               </Col>
             ))}
@@ -39,7 +52,7 @@ function DevTools(props: DevToolsProps) {
       </div>
       <button
         type="button"
-        className={styles.button(enableGrid)}
+        className={styles.button(enableGrid, zIndex + 1)}
         onClick={toggleEnable}
       >
         {bp}
@@ -48,6 +61,6 @@ function DevTools(props: DevToolsProps) {
   );
 }
 
-DevTools.displayName = '@Grid/DevTools';
+DevTools.displayName = "@Grid/DevTools";
 
 export default DevTools;

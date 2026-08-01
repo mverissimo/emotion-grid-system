@@ -1,10 +1,10 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import Col from './col';
+import Col from "./col";
 
 const meta = {
   component: Col,
-  title: 'Components/Grid/Col',
+  title: "Components/Grid/Col",
 } satisfies Meta<typeof Col>;
 
 export const Base: StoryObj<typeof meta> = {

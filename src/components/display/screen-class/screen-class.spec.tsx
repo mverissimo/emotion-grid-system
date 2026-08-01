@@ -1,9 +1,9 @@
-import { render } from '@testing-library/react';
+import { render } from "@testing-library/react";
 
-import { ScreenClass } from '.';
+import { ScreenClass } from ".";
 
-describe('ScreenClass', () => {
-  it('should render with current screen %s', () => {
+describe("ScreenClass", () => {
+  it("should render with current screen %s", () => {
     const { container } = render(
       <ScreenClass
         render={(screen) => {

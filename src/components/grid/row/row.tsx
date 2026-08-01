@@ -1,20 +1,20 @@
-import { cx } from '@emotion/css';
-import type { CSSProperties, HTMLAttributes } from 'react';
-import { useTheme } from '../../../hooks/use-theme';
-import type { ResponsiveValue } from '../../../theme';
+import { cx } from "@emotion/css";
+import type { CSSProperties, HTMLAttributes } from "react";
+import { useTheme } from "../../../hooks/use-theme";
+import type { ResponsiveValue } from "../../../theme";
 
-import styles from './row.styles';
+import styles from "./row.styles";
 
 export interface RowProps extends HTMLAttributes<HTMLDivElement> {
   /**
    *
    */
-  align?: ResponsiveValue<CSSProperties['alignItems']>;
+  align?: ResponsiveValue<CSSProperties["alignItems"]>;
 
   /**
    *
    */
-  justify?: ResponsiveValue<CSSProperties['justifyContent']>;
+  justify?: ResponsiveValue<CSSProperties["justifyContent"]>;
 
   /**
    *
@@ -40,7 +40,7 @@ function Row(props: RowProps) {
         styles.align(theme, align),
         styles.justify(theme, justify),
         styles.reverse(theme, reverse),
-        styles.noGutters(noGutters),
+        styles.noGutters(theme, noGutters),
         className,
       )}
       {...rest}
@@ -48,6 +48,6 @@ function Row(props: RowProps) {
   );
 }
 
-Row.displayName = '@Grid/Row';
+Row.displayName = "@Grid/Row";
 
 export default Row;

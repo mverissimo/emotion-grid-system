@@ -8,27 +8,41 @@ on:
     branches:
       - main
 
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+permissions:
+  contents: read
 
 jobs:
-  code-quality:
-    name: Lint, Test & Typescript
+  ci:
+    name: Check, test and build
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout Repo
-        uses: actions/checkout@v4
+      - name: Checkout branch
+        uses: actions/checkout@v7
 
       - name: Install
         uses: ./.github/composite-actions/install
 
-      - name: Typescript
-        run: pnpm check-types
+      - name: Restore Vite Task cache
+        id: vite-task-cache
+        uses: actions/cache/restore@v6
+        with:
+          path: node_modules/.vite/task-cache
+          key: vite-task-${{ runner.os }}-${{ runner.arch }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            vite-task-${{ runner.os }}-${{ runner.arch }}-
 
-      - name: Format & Lint
-        run: pnpm format-and-lint
+      - name: Build packages
+        run: vp run build
 
-      - name: Tests
-        run: pnpm test:ci
+      - name: Run check
+        run: vp run check
+
+      - name: Run tests
+        run: vp run test
+
+      - name: Save Vite Task cache
+        if: success()
+        uses: actions/cache/save@v6
+        with:
+          path: node_modules/.vite/task-cache
+          key: ${{ steps.vite-task-cache.outputs.cache-primary-key }}
