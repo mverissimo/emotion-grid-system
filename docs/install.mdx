@@ -8,10 +8,10 @@ A mobile-first responsive grid system built with @emotion/css.
 
 ## Installation
 
-> Note: Emotion is listed as a peerDependency, so you’ll need to install it alongside emotion-grid-system.
+> Note: Emotion and React are peer dependencies, so you’ll need to install them alongside emotion-grid-system.
 
 ```bash
-pnpm add @emotion/css emotion-grid-system
+pnpm add emotion-grid-system @emotion/css @emotion/react react
 ```
 
 ## Basic Usage
@@ -27,7 +27,7 @@ function Page() {
       <Grid.Row>
         <Grid.Col
           size={{
-            xs: 4,
+            initial: 4,
             md: 6,
             xl: 12,
           }}
@@ -36,7 +36,7 @@ function Page() {
         </Grid.Col>
         <Grid.Col
           size={{
-            xs: 4,
+            initial: 4,
             md: 6,
             xl: 12,
           }}

@@ -1,15 +1,16 @@
-import { useTheme } from '@emotion/react';
-import type { GridTheme } from '../../theme';
+import { useTheme } from "@emotion/react";
+import { useMemo } from "react";
 
-import { DEFAULT_THEME } from '../../theme';
+import { mergeGridTheme } from "../../theme";
 
+/**
+ * Returns the Emotion theme deep merged with `DEFAULT_THEME`, so every grid
+ * scale is fully resolved for the style functions.
+ */
 function useMergedTheme() {
-  const theme = useTheme() as GridTheme;
+  const theme = useTheme();
 
-  return {
-    ...DEFAULT_THEME,
-    ...theme,
-  };
+  return useMemo(() => mergeGridTheme(theme), [theme]);
 }
 
 export default useMergedTheme;

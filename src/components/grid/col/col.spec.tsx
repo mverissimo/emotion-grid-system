@@ -1,15 +1,15 @@
-import { render } from '@testing-library/react';
+import { render } from "@testing-library/react";
 
-import { Col } from '.';
+import { Col } from ".";
 
-describe('@Grid/Col', () => {
-  it('should render with default styles', () => {
+describe("@Grid/Col", () => {
+  it("should render with default styles", () => {
     const { container } = render(<Col>Col</Col>);
 
     expect(container.firstChild).toMatchSnapshot();
   });
 
-  it('should render with size styles', () => {
+  it("should render with size styles", () => {
     const { container } = render(
       <Col
         size={{
@@ -27,7 +27,7 @@ describe('@Grid/Col', () => {
     expect(container.firstChild).toMatchSnapshot();
   });
 
-  it('should render with offset styles', () => {
+  it("should render with offset styles", () => {
     const { container } = render(
       <Col
         offset={{
@@ -45,10 +45,8 @@ describe('@Grid/Col', () => {
     expect(container.firstChild).toMatchSnapshot();
   });
 
-  it('should render with a custom className', () => {
-    const { container } = render(
-      <Col className="my-custom-class-name">Col</Col>,
-    );
+  it("should render with a custom className", () => {
+    const { container } = render(<Col className="my-custom-class-name">Col</Col>);
 
     expect(container.firstChild).toMatchSnapshot();
   });

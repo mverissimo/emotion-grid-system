@@ -4,12 +4,12 @@
     "strict": true,
     "noUncheckedIndexedAccess": true,
     "noImplicitOverride": true,
-    "noUnusedLocals": false,
-    "noUnusedParameters": false,
+    "noUnusedLocals": true,
     "skipLibCheck": true,
 
-    "module": "ESNext",
-    "moduleResolution": "Bundler",
+    "module": "preserve",
+    "moduleResolution": "bundler",
+    "moduleDetection": "force",
     "esModuleInterop": true,
     "verbatimModuleSyntax": true,
     "isolatedModules": true,
@@ -17,17 +17,14 @@
 
     "jsx": "react-jsx",
     "jsxImportSource": "@emotion/react",
-    "lib": ["dom", "ES2015"],
+    "lib": ["dom", "es2023"],
     "target": "es6",
 
     "declaration": true,
-    "declarationMap": true,
-    "inlineSources": false,
-    "preserveWatchOutput": true,
+    "emitDeclarationOnly": true,
 
-    "types": ["vitest/globals"],
-    "typeRoots": ["./node_modules/@types", "./node_modules"]
+    "types": ["vitest/globals"]
   },
-  "include": ["src", "docs/grid.stories.tsx"],
+  "include": ["src"],
   "exclude": ["node_modules"]
 }

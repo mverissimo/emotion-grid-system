@@ -29,10 +29,13 @@ const styles = (theme) => css({
 #### Output
 
 ```css
-@media only screen and (min-width: 64em) {
+@media (min-width: 64rem) {
   // your code below
 }
 ```
+
+`mediaRange(theme, 'md')` is also available when you need a single breakpoint
+range (from `md` until, but excluding, `lg`).
 
 ### Screen Class
 
@@ -58,6 +61,20 @@ const styles = (theme) => css({
 
 > Try to resize your window to see the change.
 
+#### `mode`
+
+By default (`mode="js"`) both components mount/unmount their children, which is
+client-only: during SSR nothing is rendered and there is a brief flash after
+hydration. Use `mode="css"` to keep the children in the DOM and toggle them with
+media queries instead — SSR friendly, no flash, at the cost of a
+`display: contents` wrapper element.
+
+```tsx
+<Hidden media={["initial", "sm"]} mode="css">
+  <Sidebar />
+</Hidden>
+```
+
 ### DevTools
 
 `<DevTools />` is a debug component that:
@@ -69,6 +86,13 @@ const styles = (theme) => css({
 <Canvas of={DevTools.Base}>
   <div className="teste"></div>
 </Canvas>
+
+The overlay is fixed at `z-index: 50` (and the toggle button one level above).
+If it collides with your own layers, move it with the `zIndex` prop:
+
+```tsx
+<DevTools zIndex={9000} />
+```
 
 Prevent rendering DevTools in production builds:
 

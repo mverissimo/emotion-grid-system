@@ -1,6 +1,6 @@
-import type { ReactElement } from 'react';
+import type { ReactElement } from "react";
 
-import { useBreakpoint } from '../../../hooks/use-breakpoint';
+import { useBreakpoint } from "../../../hooks/use-breakpoint";
 
 export interface ScreenClassProps {
   render: (screen: string) => ReactElement;
@@ -14,6 +14,6 @@ function ScreenClass(props: ScreenClassProps) {
   return render(screen);
 }
 
-ScreenClass.displayName = '@Grid/ScreenClass';
+ScreenClass.displayName = "@Grid/ScreenClass";
 
 export default ScreenClass;

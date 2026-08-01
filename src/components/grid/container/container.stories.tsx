@@ -1,16 +1,14 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { Col } from '../col';
-import { Row } from '../row';
-import Container from './container';
+import { Col } from "../col";
+import { Row } from "../row";
+import Container from "./container";
 
 const meta = {
   component: Container,
-  title: 'Components/Grid/Container',
+  title: "Components/Grid/Container",
   subcomponents: {
-    //@ts-ignore
     Row: Row,
-    //@ts-ignore
     Col: Col,
   },
 } satisfies Meta<typeof Container>;

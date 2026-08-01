@@ -2,10 +2,14 @@ name: Release
 
 on:
   push:
-    paths:
-      - ".changeset/**"
     branches:
       - main
+
+permissions:
+  contents: write
+  pull-requests: write
+  id-token: write
+  deployments: write
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -16,20 +20,26 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout branch
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
+        uses: actions/checkout@v7
 
       - name: Install
         uses: ./.github/composite-actions/install
 
-      - name: Build
-        run: pnpm build
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          registry-url: "https://registry.npmjs.org"
+
+      - name: Build packages
+        run: vp run build
 
       - name: Create release Pull Request or publish to NPM
         uses: changesets/action@v1
         with:
-          publish: pnpm release
+          publish: vp run release
           commit: "ci(changesets): version packages"
         env:
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}

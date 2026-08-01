@@ -1,6 +1,11 @@
-import { defineConfig } from 'tsdown';
+import { defineConfig } from "vite-plus/pack";
 
 export default defineConfig({
-  entry: ['./src/index.ts'],
-  dts: true,
+  format: ["esm", "cjs"],
+  platform: "browser",
+  dts: {
+    tsgo: true,
+  },
+  exports: true,
+  sourcemap: true,
 });

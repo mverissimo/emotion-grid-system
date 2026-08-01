@@ -203,6 +203,8 @@ exports[`@Grid/Col > should render with size styles 1`] = `
   -webkit-flex: 0 0 calc((1 / 4) * 100%);
   -ms-flex: 0 0 calc((1 / 4) * 100%);
   flex: 0 0 calc((1 / 4) * 100%);
+  width: calc((1 / 4) * 100%);
+  max-width: calc((1 / 4) * 100%);
 }
 
 @media (min-width: 40rem) {
@@ -245,6 +247,8 @@ exports[`@Grid/Col > should render with size styles 1`] = `
     -webkit-flex: 0 0 calc((2 / 8) * 100%);
     -ms-flex: 0 0 calc((2 / 8) * 100%);
     flex: 0 0 calc((2 / 8) * 100%);
+    width: calc((2 / 8) * 100%);
+    max-width: calc((2 / 8) * 100%);
   }
 }
 
@@ -253,6 +257,8 @@ exports[`@Grid/Col > should render with size styles 1`] = `
     -webkit-flex: 0 0 calc((3 / 12) * 100%);
     -ms-flex: 0 0 calc((3 / 12) * 100%);
     flex: 0 0 calc((3 / 12) * 100%);
+    width: calc((3 / 12) * 100%);
+    max-width: calc((3 / 12) * 100%);
   }
 }
 
@@ -261,6 +267,8 @@ exports[`@Grid/Col > should render with size styles 1`] = `
     -webkit-flex: 0 0 calc((4 / 12) * 100%);
     -ms-flex: 0 0 calc((4 / 12) * 100%);
     flex: 0 0 calc((4 / 12) * 100%);
+    width: calc((4 / 12) * 100%);
+    max-width: calc((4 / 12) * 100%);
   }
 }
 
@@ -269,6 +277,8 @@ exports[`@Grid/Col > should render with size styles 1`] = `
     -webkit-flex: 0 0 calc((5 / 12) * 100%);
     -ms-flex: 0 0 calc((5 / 12) * 100%);
     flex: 0 0 calc((5 / 12) * 100%);
+    width: calc((5 / 12) * 100%);
+    max-width: calc((5 / 12) * 100%);
   }
 }
 

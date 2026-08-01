@@ -1,46 +1,65 @@
-import React from 'react';
+import { useCallback, useSyncExternalStore } from "react";
 
-import type { Breakpoint } from '../../theme';
+import type { Breakpoint } from "../../theme";
+import { BREAKPOINTS } from "../../theme";
 
-import { getBreakpoint } from '../../utils/get-breakpoint';
-import { useTheme } from '../use-theme';
+import { getBreakpoint } from "../../utils/get-breakpoint";
+import { useTheme } from "../use-theme";
 
-function useBreakpoint(initial: Breakpoint = 'initial') {
+function subscribeToMediaQuery(query: MediaQueryList, listener: () => void) {
+  if (typeof query.addEventListener === "function") {
+    query.addEventListener("change", listener);
+
+    return () => query.removeEventListener("change", listener);
+  }
+
+  // Safari < 14
+  query.addListener(listener);
+
+  return () => query.removeListener(listener);
+}
+
+/**
+ * Returns the current breakpoint.
+ *
+ * Backed by `useSyncExternalStore` so it is SSR safe (the server snapshot is
+ * always `initial`, and React reconciles after hydration instead of warning
+ * about a mismatch) and only re-renders when a breakpoint media query actually
+ * changes — no resize storms, no debounce needed.
+ */
+function useBreakpoint(initial: Breakpoint = "initial") {
   const theme = useTheme();
+  const { breakpoints } = theme.grid;
 
-  const initialBreakpoint = getBreakpoint(theme.grid.breakpoints) ?? initial;
-
-  const [screen, setScreen] = React.useState(initialBreakpoint);
-
-  const handleResize = React.useCallback(() => {
-    const currentScreen = getBreakpoint(theme.grid.breakpoints);
-
-    setScreen((prev) => {
-      const nextScreen = currentScreen || prev;
-
-      if (nextScreen !== prev) {
-        return nextScreen;
+  const subscribe = useCallback(
+    (onStoreChange: () => void) => {
+      if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
+        return () => {};
       }
 
-      return prev;
-    });
-  }, [theme.grid.breakpoints]);
+      const unsubscribers = BREAKPOINTS.map((breakpoint) => breakpoints[breakpoint])
+        .filter((value) => Boolean(value) && value !== "0")
+        .map((value) =>
+          subscribeToMediaQuery(window.matchMedia(`(min-width: ${value})`), onStoreChange),
+        );
 
-  React.useEffect(() => {
-    if (typeof window !== 'undefined') {
-      window.addEventListener('orientationchange', handleResize, false);
-      window.addEventListener('resize', handleResize, false);
-    }
+      return () => {
+        for (const unsubscribe of unsubscribers) {
+          unsubscribe();
+        }
+      };
+    },
+    [breakpoints],
+  );
 
-    return () => {
-      if (typeof window !== 'undefined') {
-        window.removeEventListener('orientationchange', handleResize);
-        window.removeEventListener('resize', handleResize);
-      }
-    };
-  }, [handleResize]);
+  const getSnapshot = useCallback(
+    () => getBreakpoint(breakpoints) ?? initial,
+    [breakpoints, initial],
+  );
 
-  return screen;
+  const getServerSnapshot = useCallback(() => initial, [initial]);
+
+  return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 }
 
 export default useBreakpoint;
